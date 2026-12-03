@@ -1,0 +1,25 @@
+sesiones = [
+    [1001, 120, 8],
+    [1002, 245, 15],
+    [1003, 90, 2],
+    [1004, 360, 22],
+    [1005, 180, 11],
+]
+
+
+def clasificar_compromiso(duracion, clicks):
+    if duracion > 180 and clicks > 8:
+        return "alto"
+    if duracion < 60 or clicks < 3:
+        return "bajo"
+    return "medio"
+
+
+print("ID del cliente | Duración (segundos) | Número de clicks")
+for sesion in sesiones:
+    print(f"{sesion[0]} | {sesion[1]} | {sesion[2]}")
+
+print("\nID del cliente | Clasificación de compromiso")
+for sesion in sesiones:
+    clasificacion = clasificar_compromiso(sesion[1], sesion[2])
+    print(f"{sesion[0]} | {clasificacion}")
